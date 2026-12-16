@@ -1,0 +1,141 @@
+{
+ "tools": [
+  {
+   "name": "cast_hexagram",
+   "title": "Cast a hexagram",
+   "description": "Cast an I Ching hexagram with three coins or yarrow stalks and return the primary hexagram, any changing lines and the resulting hexagram, with their texts in Chinese and English.",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "method": {
+      "default": "coins",
+      "description": "coins (three coins, the default) or yarrow (yarrow stalks)",
+      "type": "string",
+      "enum": [
+       "coins",
+       "yarrow"
+      ]
+     },
+     "question": {
+      "description": "The user's question, if they gave one. Used only to fill in the full_reading_url link; never stored.",
+      "type": "string",
+      "maxLength": 2000
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "read_lines",
+   "title": "Read a cast",
+   "description": "Read a hexagram the user cast themselves. Takes six line values from the bottom up and returns the primary hexagram, changing lines and resulting hexagram with their texts.",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "lines": {
+      "anyOf": [
+       {
+        "type": "array",
+        "items": {
+         "type": [
+          "number",
+          "string"
+         ]
+        }
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "Six line values, each 6, 7, 8 or 9, from the bottom line up: a list such as [7, 8, 9, 9, 8, 7] or a string such as \"789987\"."
+     },
+     "question": {
+      "description": "The user's question, if they gave one. Used only to fill in the full_reading_url link; never stored.",
+      "type": "string",
+      "maxLength": 2000
+     }
+    },
+    "required": [
+     "lines"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "get_hexagram",
+   "title": "Look up a hexagram",
+   "description": "Look up one of the 64 I Ching hexagrams by number or name and return its judgment and line texts in Chinese and English.",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "hexagram": {
+      "description": "1–64, or a name: The Creative, Force, Qian, qián or 乾. Not case-sensitive.",
+      "type": [
+       "number",
+       "string"
+      ]
+     },
+     "line": {
+      "description": "A single line, 1–6 from the bottom. For hexagrams 1 and 2, \"all\" returns the text for all nines or all sixes.",
+      "type": [
+       "number",
+       "string"
+      ]
+     }
+    },
+    "required": [
+     "hexagram"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "list_hexagrams",
+   "title": "List the 64 hexagrams",
+   "description": "List all 64 I Ching hexagrams with their numbers, names, symbols and trigrams.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  }
+ ]
+}

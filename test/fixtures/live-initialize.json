@@ -1,0 +1,15 @@
+{
+ "protocolVersion": "2025-06-18",
+ "capabilities": {
+  "tools": {
+   "listChanged": true
+  }
+ },
+ "serverInfo": {
+  "name": "ask-yi",
+  "title": "Ask Yi",
+  "version": "1.0.0",
+  "websiteUrl": "https://askyi.app/mcp/"
+ },
+ "instructions": "Ask Yi casts I Ching hexagrams and returns the texts of The Ask Yi I Ching, translated from the Chinese by manpo (CC BY 4.0). Use cast_hexagram when the user wants a reading and has no hexagram yet; use read_lines when they already cast their own lines; use get_hexagram to look up a hexagram or a line. When you quote the texts, credit \"The Ask Yi I Ching, translated by manpo\" and link to askyi.app. For a full reading written for the user's question, give them the full_reading_url."
+}

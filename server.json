@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.askyi/ask-yi",
+  "description": "Cast I Ching hexagrams and quote manpo's Chinese–English translation. Free, read-only.",
+  "title": "Ask Yi",
+  "version": "1.1.0",
+  "websiteUrl": "https://askyi.app/mcp/",
+  "repository": {
+    "url": "https://github.com/manpoai/ask-yi-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://askyi.app/api/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "ask-yi-mcp",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

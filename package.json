@@ -1,0 +1,55 @@
+{
+  "name": "ask-yi-mcp",
+  "version": "1.0.0",
+  "description": "Local MCP server for Ask Yi: cast I Ching hexagrams and quote The Ask Yi I Ching, manpo's Chinese–English translation, from any MCP client. Runs offline.",
+  "mcpName": "app.askyi/ask-yi",
+  "type": "module",
+  "main": "./src/server.js",
+  "exports": {
+    ".": "./src/server.js"
+  },
+  "bin": {
+    "ask-yi-mcp": "src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js",
+    "compare:live": "node scripts/compare-live.js",
+    "inspect": "npx -y @modelcontextprotocol/inspector node src/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "i-ching",
+    "yijing",
+    "zhouyi",
+    "book-of-changes",
+    "hexagram",
+    "divination",
+    "ask-yi"
+  ],
+  "author": "manpo",
+  "license": "MIT",
+  "homepage": "https://askyi.app/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/manpoai/ask-yi-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/manpoai/ask-yi-mcp/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "ask-yi-i-ching": "^2.0.1",
+    "zod": "^4.0.0"
+  }
+}
