@@ -1,5 +1,7 @@
 # ask-yi-mcp
 
+[![ask-yi-mcp MCP server](https://glama.ai/mcp/servers/manpoai/ask-yi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/manpoai/ask-yi-mcp)
+
 Cast I Ching hexagrams and quote The Ask Yi I Ching, manpo's Chinese–English translation, from any MCP client.
 
 A local [Model Context Protocol](https://modelcontextprotocol.io) server that runs over stdio with `npx -y ask-yi-mcp`. It works offline: the texts ship with it. Its tools, inputs and answers are the same as the hosted Ask Yi service at `https://askyi.app/api/mcp`.
@@ -99,7 +101,7 @@ The code in this repository is [MIT](LICENSE).
 - Ask Yi: [askyi.app](https://askyi.app)
 - Hosted MCP server and setup: [askyi.app/mcp](https://askyi.app/mcp/)
 - Official MCP Registry: `app.askyi/ask-yi` ([registry entry](https://registry.modelcontextprotocol.io/v0/servers?search=app.askyi/ask-yi))
-- Glama: [glama.ai/mcp/connectors/app.askyi/ask-yi](https://glama.ai/mcp/connectors/app.askyi/ask-yi)
+- Glama: this server at [glama.ai/mcp/servers/manpoai/ask-yi-mcp](https://glama.ai/mcp/servers/manpoai/ask-yi-mcp); the hosted server at [glama.ai/mcp/connectors/app.askyi/ask-yi](https://glama.ai/mcp/connectors/app.askyi/ask-yi)
 - Data package: [`ask-yi-i-ching`](https://www.npmjs.com/package/ask-yi-i-ching) on npm, source at [github.com/manpoai/ask-yi-i-ching](https://github.com/manpoai/ask-yi-i-ching)
 
 ## Development
